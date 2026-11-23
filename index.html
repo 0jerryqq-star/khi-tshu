@@ -90,7 +90,7 @@ function gate(){return new Promise(ok=>{let pass=false;try{pass=localStorage.get
 (async()=>{
  await gate();
  const load=document.getElementById('loading');load.style.display='flex';
- const PROJ=[{id:'rooms',t:'大里光正',d:'TW0341 C棟・13F'},{id:'b20400',t:'彰化和美',d:'TW0343・3F'}];
+ const PROJ=[{id:'rooms',t:'大里光正',d:'TW0341 C棟・13F'},{id:'b20400',t:'彰化德美',d:'TW0343・3F'}];
  let P=null;try{P=sessionStorage.getItem('khi_proj')}catch(e){}
  if(!PROJ.some(p=>p.id===P)){load.style.display='none';P=await new Promise(ok=>{const pk=document.getElementById('pick');pk.style.display='flex';
   document.getElementById('plist').innerHTML=PROJ.map(p=>`<div class="t on" data-p="${p.id}" style="font-size:19px;padding:16px;text-align:center;display:block">${p.t}<br><small style="opacity:.75">${p.d}</small></div>`).join('');

@@ -92,7 +92,7 @@ function gate(){return new Promise(ok=>{let pass=false;try{pass=localStorage.get
  const go=()=>{if(i.value.trim()==='520'){try{localStorage.setItem('khi_ok','1')}catch(e){}g.style.display='none';ok()}else{document.getElementById('pwm').textContent='密碼不對';i.value='';i.focus()}};
  document.getElementById('pwb').onclick=go;i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>i.focus(),100)})}
 (async()=>{
- window.APPV='v35';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
+ window.APPV='v36';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
  await gate();
  const load=document.getElementById('loading');load.style.display='flex';
  const PROJ=[{id:'rooms',t:'大里光正',d:'TW0341 C棟・13F'},{id:'b20400',t:'彰化德美',d:'TW0343・3F'}];
@@ -497,6 +497,16 @@ document.getElementById('clr').onclick=()=>{q.value='';doSearch()};
 res.addEventListener('click',e=>{const d=e.target.closest('[data-i]');if(!d)return;const p=PN[+d.dataset.i];
  if(boxed.has(p.id)){boxed.delete(p.id);toast('已從收納箱放出來');autosave()}if(!show[p.s]){show[p.s]=1;refreshBar()}if(p.room&&zoff.has(p.room)){zoff.delete(p.room);zsave();toast('已打開 '+p.room+' 區');refreshBar()}cam.dist=Math.max(2500,Math.min(cam.dist,6000));res.style.display='none';select(p.id,true)});
 q.addEventListener('focus',()=>{if(match&&res.innerHTML)res.style.display='block'});
+function zoneCard(){let c=document.getElementById('zcard');if(c){c.remove();return}
+ c=document.createElement('div');c.id='zcard';c.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;background:rgba(24,28,34,.97);border:1px solid #6b93cf;border-radius:14px;padding:12px 12px 10px;width:min(330px,90vw);box-shadow:0 6px 24px rgba(0,0,0,.6)';
+ const paint=()=>{c.innerHTML=`<div style="display:flex;align-items:center;margin-bottom:10px"><b style="font-size:16px;flex:1">顯示哪些區域</b><div class="t" id="zx">✕</div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:7px">${ZONES.map(z=>`<div class="t${zoff.has(z)?' off':' on'}" data-z="${z}" style="min-width:52px;text-align:center">${zoff.has(z)?'☐':'☑'} ${z}</div>`).join('')}</div>
+  <div style="display:flex;gap:8px;margin-top:12px"><div class="t" id="zall">全部打開</div><div class="t" id="znone">全部關掉</div></div>`;
+  c.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const z=b.dataset.z;zoff.has(z)?zoff.delete(z):zoff.add(z);apply()});
+  c.querySelector('#zall').onclick=()=>{zoff=new Set();apply()};c.querySelector('#znone').onclick=()=>{zoff=new Set(ZONES);apply()};
+  c.querySelector('#zx').onclick=()=>c.remove()};
+ const apply=()=>{zsave();if(sel>=0&&!zvis(sel))select(-1);paint();refreshBar();req()};
+ c.addEventListener('pointerdown',e=>e.stopPropagation());paint();document.body.appendChild(c)}
 // ---------- bars ----------
 const bar=document.getElementById('bar'),ebar=document.getElementById('ebar');
 function refreshBar(){bar.innerHTML='';setTimeout(()=>{if(typeof applyFold==='function')applyFold()},0);
@@ -506,15 +516,12 @@ function refreshBar(){bar.innerHTML='';setTimeout(()=>{if(typeof applyFold==='fu
   if(mode==='edit'){const l=document.createElement('div');l.className='t lk'+(lock[k]?' warn':'');l.textContent=lock[k]?'🔒':'🔓';l.title='上鎖';
    l.onclick=()=>{lock[k]=!lock[k];if(lock[k]&&sel>=0&&PN[sel].s===k)select(-1);toast(SHEET[k][0]+(lock[k]?' 已上鎖，不能選、不能動':' 已解鎖'));refreshBar();recolor();autosave()};g.appendChild(l)}
   bar.appendChild(g)}
- if(ZONES.length>1){const zr=document.createElement('div');zr.style.cssText='display:flex;flex-wrap:wrap;gap:5px;align-items:center;width:100%';zr.innerHTML='<span style="color:#9aa;font-size:13px">分區</span>';
-  const all=document.createElement('div');all.className='t'+(zoff.size?' off':' on');all.textContent=zoff.size?'全選':'全部';all.onclick=()=>{zoff=zoff.size?new Set():new Set(ZONES);zsave();if(sel>=0&&!zvis(sel))select(-1);refreshBar();req()};zr.appendChild(all);
-  for(const z of ZONES){const b=document.createElement('div');b.className='t'+(zoff.has(z)?' off':'');b.style.minWidth='34px';b.style.textAlign='center';b.textContent=z;b.onclick=()=>{zoff.has(z)?zoff.delete(z):zoff.add(z);zsave();if(sel>=0&&!zvis(sel))select(-1);refreshBar();req()};zr.appendChild(b)}
-  bar.appendChild(zr)}
  for(const [k,t] of [['struct',`<span class="sw" style="background:${STRUCT_COL}"></span>混凝土`],['labels','🏷️ 編號'],['edges','✏️ 黑邊']]){const b=document.createElement('div');b.className='t'+(show[k]?'':' off');b.innerHTML=t;b.onclick=()=>{show[k]=!show[k];if(k==='edges')try{localStorage.setItem('khi_edges',show.edges?'1':'0')}catch(e){};refreshBar();seamsLater();req()};bar.appendChild(b)}
  const se=document.createElement('div');se.style.display='none';se.className='t'+(seamOn?' on':' off');se.innerHTML=`✨ 接縫 <span id="seamInfo" style="font-size:11px;color:#aee">${seamOn?`貼合 ${seamStat.good} 處${seamStat.bad?`・重疊 ${seamStat.bad} 處`:''}`:''}</span>`;
  se.onclick=()=>{seamOn=!seamOn;if(seamOn)computeSeams();refreshBar();req()};bar.appendChild(se);
  const cw=document.createElement('div');cw.className='t';cw.innerHTML='切掉上方 <input id="clip" type="range" min="200" max="3500" step="50" value="'+(clipz>=1e9?3500:clipz)+'" style="width:110px"><span id="clipv">'+(clipz>=1e9?'全顯示':clipz)+'</span>';
  cw.addEventListener('pointerdown',e=>e.stopPropagation());const cl=cw.querySelector('input');cl.oninput=()=>{const v=+cl.value;clipz=v>=3500?1e9:v;cw.querySelector('#clipv').textContent=v>=3500?'全顯示':v;req()};bar.appendChild(cw);
+ if(ZONES.length>1){const zb=document.createElement('div');zb.className='t'+(zoff.size?' warn':'');zb.textContent='🗺 區域'+(zoff.size?`（${ZONES.length-zoff.size}/${ZONES.length}）`:'');zb.onclick=zoneCard;bar.appendChild(zb)}
  for(const [t,f] of [['🔄 換圖',()=>{try{sessionStorage.removeItem('khi_proj')}catch(e){};history.replaceState(null,'',location.pathname);location.reload()}],['↺ 視角',()=>{cam=C0();req()}],['⬇ 俯視',()=>{cam.pitch=1.55;cam.yaw=-Math.PI/2;req()}],['⬆ 仰看',()=>{cam.pitch=-1.2;req()}]]){const b=document.createElement('div');b.className='t';b.textContent=t;b.onclick=f;bar.appendChild(b)}
  ebar.style.display=mode==='edit'?'flex':'none';ebar.innerHTML='';
  if(mode==='edit'){const sn=document.createElement('div');sn.className='t'+(snapOn?' on':'');sn.textContent='🧲 吸附'+(snapOn?'開':'關');sn.onclick=()=>{snapOn=!snapOn;refreshBar()};ebar.appendChild(sn);

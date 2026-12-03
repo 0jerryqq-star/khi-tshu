@@ -92,7 +92,7 @@ function gate(){return new Promise(ok=>{let pass=false;try{pass=localStorage.get
  const go=()=>{if(i.value.trim()==='520'){try{localStorage.setItem('khi_ok','1')}catch(e){}g.style.display='none';ok()}else{document.getElementById('pwm').textContent='密碼不對';i.value='';i.focus()}};
  document.getElementById('pwb').onclick=go;i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>i.focus(),100)})}
 (async()=>{
- window.APPV='v37';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
+ window.APPV='v38';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
  await gate();
  const load=document.getElementById('loading');load.style.display='flex';
  const PROJ=[{id:'rooms',t:'大里光正',d:'TW0341 C棟・13F'},{id:'b20400',t:'彰化德美',d:'TW0343・3F'}];
@@ -454,7 +454,7 @@ function showInfo(light){soloBtn();if(sel<0){info.style.display='none';return}co
  document.getElementById('dimrow').style.display=SEL.size===1?'flex':'none';
  for(const [k,id] of [[0,'dx'],[1,'dy'],[2,'dz']]){const el=document.getElementById(id);if(document.activeElement!==el)el.value=dm[k]}
  const sw=document.getElementById('swapB');if(sw){sw.textContent=SEL.size===2?'⇅ 兩塊互換':'⇅ 與下方互換';sw.style.display=(SEL.size===1||SEL.size===2)?'':'none'}
- infoT.innerHTML=`${p.name?'':''}${SEL.size>1?`<div style="color:#ffb86b;font-size:12px">已選 ${SEL.size} 塊，一起移動</div>`:''}<div><span class="c">${dcode(sel)||'（無編號）'}</span>　${p.size||''}</div>${p.hole?`<div style="color:#ff6b6b;font-weight:700">⚠ 中間有${p.hole}</div>`:''}<div style="color:#9aa;font-size:12px">${p.room?(/^[A-Z]$/.test(p.room)?p.room+' 房':p.room)+'・':''}${SN[p.s]}${p.name?'（'+p.name+'）':''}・<span style="color:#7bd0ff">底 ${Math.round(mn[2])}</span>　頂 ${Math.round(mx[2])}${moved(sel)?`　<span style="color:#ffb86b">移 ${o[0]},${o[1]},${o[2]}</span>`:''}${HOW[p.how]?`　<span style="color:#f6a">${HOW[p.how]}</span>`:''}${p.lift?`　<span style="color:#ffb86b">原本重疊，已上移 ${p.lift}</span>`:''}${/-(\d+)F$/.test(p.code)?`　<span style="color:#9fd">${p.code.match(/-(\d+)F$/)[1]}樓新增・沿用</span>`:''}</div>`;
+ infoT.innerHTML=`${p.name?'':''}${SEL.size>1?`<div style="color:#ffb86b;font-size:12px">已選 ${SEL.size} 塊，一起移動</div>`:''}<div><span class="c">${dcode(sel)||'（無編號）'}</span>　${p.size||''}</div>${p.hole?`<div style="color:#ff6b6b;font-weight:700">⚠ ${p.hole}</div>`:''}<div style="color:#9aa;font-size:12px">${p.room?(/^[A-Z]$/.test(p.room)?p.room+' 房':p.room)+'・':''}${SN[p.s]}${p.name?'（'+p.name+'）':''}・<span style="color:#7bd0ff">底 ${Math.round(mn[2])}</span>　頂 ${Math.round(mx[2])}${moved(sel)?`　<span style="color:#ffb86b">移 ${o[0]},${o[1]},${o[2]}</span>`:''}${HOW[p.how]?`　<span style="color:#f6a">${HOW[p.how]}</span>`:''}${p.lift?`　<span style="color:#ffb86b">原本重疊，已上移 ${p.lift}</span>`:''}${/-(\d+)F$/.test(p.code)?`　<span style="color:#9fd">${p.code.match(/-(\d+)F$/)[1]}樓新增・沿用</span>`:''}</div>`;
  ed.style.display=mode==='edit'&&!lock[p.s]?'flex':'none';
  document.getElementById('unk').style.display=unk?'flex':'none';
  if(unk){const ne=document.getElementById('nm');if(document.activeElement!==ne)ne.value=names[sel]||''}

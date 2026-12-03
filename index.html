@@ -46,11 +46,11 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 #toast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:rgba(0,0,0,.8);padding:10px 16px;border-radius:10px;font-size:15px;display:none;z-index:10}
 </style></head><body>
 <div id="gate" style="position:fixed;inset:0;z-index:20;background:#16191e;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px">
- <div style="font-size:64px">🧩</div><div style="font-size:22px;font-weight:700">速速看</div>
+ <div style="font-size:64px">🧩</div><div style="font-size:22px;font-weight:700">速速看</div><div class="appv" style="color:#889;font-size:13px"></div>
  <input id="pw" type="password" inputmode="numeric" placeholder="請輸入密碼" style="font-size:20px;padding:10px;border-radius:10px;border:1px solid #556;background:#0f1114;color:#fff;width:200px;text-align:center">
  <div class="t on" id="pwb" style="font-size:17px;padding:10px 26px">進入</div><div id="pwm" style="color:#f77;height:20px"></div></div>
 <div id="pick" style="position:fixed;inset:0;z-index:19;background:#16191e;display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:20px">
- <div style="font-size:56px">🧩</div><div style="font-size:21px;font-weight:700">要看哪一張圖？</div><div id="plist" style="display:flex;flex-direction:column;gap:12px;width:min(320px,90vw)"></div></div>
+ <div style="font-size:56px">🧩</div><div style="font-size:21px;font-weight:700">要看哪一張圖？</div><div class="appv" style="color:#889;font-size:13px"></div><div id="plist" style="display:flex;flex-direction:column;gap:12px;width:min(320px,90vw)"></div></div>
 <div id="loading" style="position:fixed;inset:0;z-index:15;background:#1e2228;display:none;align-items:center;justify-content:center;font-size:18px;color:#aab">讀取中…</div>
 <canvas id="c"></canvas><canvas id="lab"></canvas>
 <div id="top">
@@ -81,7 +81,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
   </div>
  </div>
 </div>
-<div id="help"><span id="ttl"></span><br><span style="color:#f6a">■</span> 粉紅＝編號推測　<span style="color:#f66">■</span> 紅點＝只有標籤沒畫板<br>單指拖曳＝旋轉　雙指＝縮放／平移　點一下＝選取</div>
+<div id="help"><span id="ttl"></span> <span class="appv" style="color:#778"></span><br><span style="color:#f6a">■</span> 粉紅＝編號推測　<span style="color:#f66">■</span> 紅點＝只有標籤沒畫板<br>單指拖曳＝旋轉　雙指＝縮放／平移　點一下＝選取</div>
 <div id="modal"><div class="box" id="mbox"></div></div>
 <div id="toast"></div>
 <input type="file" id="file" accept=".json,application/json" style="display:none">
@@ -92,6 +92,7 @@ function gate(){return new Promise(ok=>{let pass=false;try{pass=localStorage.get
  const go=()=>{if(i.value.trim()==='520'){try{localStorage.setItem('khi_ok','1')}catch(e){}g.style.display='none';ok()}else{document.getElementById('pwm').textContent='密碼不對';i.value='';i.focus()}};
  document.getElementById('pwb').onclick=go;i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>i.focus(),100)})}
 (async()=>{
+ window.APPV='v35';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
  await gate();
  const load=document.getElementById('loading');load.style.display='flex';
  const PROJ=[{id:'rooms',t:'大里光正',d:'TW0341 C棟・13F'},{id:'b20400',t:'彰化德美',d:'TW0343・3F'}];
@@ -307,7 +308,11 @@ function ensureFB(W,H){if(fb&&fw===W&&fh===H)return;fw=W;fh=H;if(!fb){fb=gl.crea
 function drawRuns(R,mode_,vis){let run=null;const fl=()=>{if(run){gl.drawArrays(mode_,run[0],run[1]);run=null}};
  for(let i=0;i<PN.length;i++){if(!vis(i)){fl();continue}const [st,n]=R[i];if(run&&run[0]+run[1]===st)run[1]+=n;else{fl();run=[st,n]}}fl()}
 let solo=-1,soloSave=null;
-const visP=i=>solo>=0?i===solo:(show[PN[i].s]&&!boxed.has(i));
+const ZONES=[...new Set(PN.map(p=>p.room).filter(Boolean))].sort((a,b)=>(a.startsWith('S')-b.startsWith('S'))||(a.length-b.length)||a.localeCompare(b));
+const ZKEY='khi_zoff_'+(window.DIR||'');let zoff=new Set();try{zoff=new Set(JSON.parse(localStorage.getItem(ZKEY)||'[]').filter(z=>ZONES.includes(z)))}catch(e){}
+const zsave=()=>{try{localStorage.setItem(ZKEY,JSON.stringify([...zoff]))}catch(e){}};
+const zvis=i=>!PN[i].room||!zoff.has(PN[i].room);
+const visP=i=>solo>=0?i===solo:(show[PN[i].s]&&!boxed.has(i)&&zvis(i));
 function draw(){
  if(anim){const k=Math.min(1,(performance.now()-anim.t0)/350),e=k*(2-k);cam.tgt=anim.from.map((v,j)=>v+(anim.to[j]-v)*e);if(k>=1)anim=null;else req()}
  const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth*dpr|0,H=cv.clientHeight*dpr|0;
@@ -336,7 +341,7 @@ function draw(){
  lx.clearRect(0,0,W,H);
  if(show.labels&&solo<0){const fs=Math.round(11*dpr);lx.font=`600 ${fs}px system-ui,"Microsoft JhengHei",sans-serif`;lx.textAlign='center';lx.textBaseline='middle';
   const boxes=[],cand=[];
-  for(const p of PN){const i=p.id;if(!show[p.s]||boxed.has(i))continue;if(!dcode(i)&&!p.size)continue;const c=ctr(i);if(c[2]>clipz)continue;
+  for(const p of PN){const i=p.id;if(!show[p.s]||boxed.has(i)||!zvis(i))continue;if(!dcode(i)&&!p.size)continue;const c=ctr(i);if(c[2]>clipz)continue;
    const s=proj(M,c[0],c[1],c[2],W,H);if(!s||s[0]<0||s[1]<0||s[0]>=W||s[1]>=H)continue;
    const px=(s[0]/2)|0,py=ph-1-((s[1]/2)|0),k=(py*pw+px)*4,id=pickPix[k]|(pickPix[k+1]<<8)|(pickPix[k+2]<<16);
    const hl=(match&&match.has(i))||SEL.has(i);if(p.s==='acc'&&!hl)continue;
@@ -490,7 +495,7 @@ function doSearch(){const s=norm(q.value);if(!s){match=null;res.style.display='n
 q.addEventListener('input',doSearch);
 document.getElementById('clr').onclick=()=>{q.value='';doSearch()};
 res.addEventListener('click',e=>{const d=e.target.closest('[data-i]');if(!d)return;const p=PN[+d.dataset.i];
- if(boxed.has(p.id)){boxed.delete(p.id);toast('已從收納箱放出來');autosave()}if(!show[p.s]){show[p.s]=1;refreshBar()}cam.dist=Math.max(2500,Math.min(cam.dist,6000));res.style.display='none';select(p.id,true)});
+ if(boxed.has(p.id)){boxed.delete(p.id);toast('已從收納箱放出來');autosave()}if(!show[p.s]){show[p.s]=1;refreshBar()}if(p.room&&zoff.has(p.room)){zoff.delete(p.room);zsave();toast('已打開 '+p.room+' 區');refreshBar()}cam.dist=Math.max(2500,Math.min(cam.dist,6000));res.style.display='none';select(p.id,true)});
 q.addEventListener('focus',()=>{if(match&&res.innerHTML)res.style.display='block'});
 // ---------- bars ----------
 const bar=document.getElementById('bar'),ebar=document.getElementById('ebar');
@@ -501,6 +506,10 @@ function refreshBar(){bar.innerHTML='';setTimeout(()=>{if(typeof applyFold==='fu
   if(mode==='edit'){const l=document.createElement('div');l.className='t lk'+(lock[k]?' warn':'');l.textContent=lock[k]?'🔒':'🔓';l.title='上鎖';
    l.onclick=()=>{lock[k]=!lock[k];if(lock[k]&&sel>=0&&PN[sel].s===k)select(-1);toast(SHEET[k][0]+(lock[k]?' 已上鎖，不能選、不能動':' 已解鎖'));refreshBar();recolor();autosave()};g.appendChild(l)}
   bar.appendChild(g)}
+ if(ZONES.length>1){const zr=document.createElement('div');zr.style.cssText='display:flex;flex-wrap:wrap;gap:5px;align-items:center;width:100%';zr.innerHTML='<span style="color:#9aa;font-size:13px">分區</span>';
+  const all=document.createElement('div');all.className='t'+(zoff.size?' off':' on');all.textContent=zoff.size?'全選':'全部';all.onclick=()=>{zoff=zoff.size?new Set():new Set(ZONES);zsave();if(sel>=0&&!zvis(sel))select(-1);refreshBar();req()};zr.appendChild(all);
+  for(const z of ZONES){const b=document.createElement('div');b.className='t'+(zoff.has(z)?' off':'');b.style.minWidth='34px';b.style.textAlign='center';b.textContent=z;b.onclick=()=>{zoff.has(z)?zoff.delete(z):zoff.add(z);zsave();if(sel>=0&&!zvis(sel))select(-1);refreshBar();req()};zr.appendChild(b)}
+  bar.appendChild(zr)}
  for(const [k,t] of [['struct',`<span class="sw" style="background:${STRUCT_COL}"></span>混凝土`],['labels','🏷️ 編號'],['edges','✏️ 黑邊']]){const b=document.createElement('div');b.className='t'+(show[k]?'':' off');b.innerHTML=t;b.onclick=()=>{show[k]=!show[k];if(k==='edges')try{localStorage.setItem('khi_edges',show.edges?'1':'0')}catch(e){};refreshBar();seamsLater();req()};bar.appendChild(b)}
  const se=document.createElement('div');se.style.display='none';se.className='t'+(seamOn?' on':' off');se.innerHTML=`✨ 接縫 <span id="seamInfo" style="font-size:11px;color:#aee">${seamOn?`貼合 ${seamStat.good} 處${seamStat.bad?`・重疊 ${seamStat.bad} 處`:''}`:''}</span>`;
  se.onclick=()=>{seamOn=!seamOn;if(seamOn)computeSeams();refreshBar();req()};bar.appendChild(se);

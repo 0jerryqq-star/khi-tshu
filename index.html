@@ -92,7 +92,7 @@ function gate(){return new Promise(ok=>{let pass=false;try{pass=localStorage.get
  const go=()=>{if(i.value.trim()==='520'){try{localStorage.setItem('khi_ok','1')}catch(e){}g.style.display='none';ok()}else{document.getElementById('pwm').textContent='密碼不對';i.value='';i.focus()}};
  document.getElementById('pwb').onclick=go;i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>i.focus(),100)})}
 (async()=>{
- window.APPV='v36';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
+ window.APPV='v37';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
  await gate();
  const load=document.getElementById('loading');load.style.display='flex';
  const PROJ=[{id:'rooms',t:'大里光正',d:'TW0341 C棟・13F'},{id:'b20400',t:'彰化德美',d:'TW0343・3F'}];
@@ -150,7 +150,7 @@ function normB(p){if(!p.b){const xs=p.p.map(q=>q[0]),ys=p.p.map(q=>q[1]);let z0=
  else{const lo=Math.min(...p.b.map(b=>b[2]));if(lo<0)p.b=p.b.map(b=>[b[0],b[1],b[2]-lo,b[3],b[4],b[5]-lo])}
  p.b0=[0,1,2].map(k=>Math.min(...p.b.map(b=>b[k])));p.b1=[0,1,2].map(k=>Math.max(...p.b.map(b=>b[k+3])))}
 PN.forEach((p,i)=>{p.code=p.code||'';normB(p);p.id=i;
- p.key=(p.code.replace('？','')+' '+p.size).toUpperCase().replace(/\s+/g,' ')});
+ p.key=(p.code.replace('？','')+' '+p.size+(p.hole?' '+p.hole+' 傳料孔':'')).toUpperCase().replace(/\s+/g,' ')});
 const boxAt=(i,o,s)=>{const p=PN[i];o=o||off[i];s=s||scl[i];return [p.b0.map((v,k)=>v+o[k]),p.b0.map((v,k)=>v+(p.b1[k]-v)*s[k]+o[k])]};
 const bmin=i=>boxAt(i)[0],bmax=i=>boxAt(i)[1];
 function wboxes(i,o){const p=PN[i],s=scl[i];o=o||off[i];return p.b.map(b=>[0,1,2,0,1,2].map((k,n)=>p.b0[k]+(b[n]-p.b0[k])*s[k]+o[k]))}
@@ -345,11 +345,13 @@ function draw(){
    const s=proj(M,c[0],c[1],c[2],W,H);if(!s||s[0]<0||s[1]<0||s[0]>=W||s[1]>=H)continue;
    const px=(s[0]/2)|0,py=ph-1-((s[1]/2)|0),k=(py*pw+px)*4,id=pickPix[k]|(pickPix[k+1]<<8)|(pickPix[k+2]<<16);
    const hl=(match&&match.has(i))||SEL.has(i);if(p.s==='acc'&&!hl)continue;
+   if(p.hole){cand.push([2e6,p,s,hl]);continue}
    if(id-1!==i&&!hl)continue;
    const big=Math.max(p.b1[0]-p.b0[0],p.b1[1]-p.b0[1],p.b1[2]-p.b0[2])/2;const scr=big*2/s[2]*(H/(2*Math.tan(.42)));
    if(scr<fs*2.2&&!hl)continue;cand.push([(hl?1e6:0)+scr,p,s,hl])}
   cand.sort((a,b)=>b[0]-a[0]);
-  for(const [pri,p,s,hl] of cand.slice(0,400)){const dc=dcode(p.id),l1=dc||p.size,l2=dc?p.size:'';
+  for(const [pri,p,s,hl] of cand.slice(0,400)){if(p.hole){const t='⚠ '+p.hole,w=lx.measureText(t).width+12,h=fs*1.5,x0=s[0]-w/2,y0=s[1]-h/2;boxes.push([x0,y0,x0+w,y0+h]);lx.fillStyle='rgba(200,30,30,.92)';lx.fillRect(x0,y0,w,h);lx.strokeStyle='#ffd84d';lx.lineWidth=1.5*dpr;lx.strokeRect(x0,y0,w,h);lx.fillStyle='#fff';lx.fillText(t,s[0],s[1]);continue}
+   const dc=dcode(p.id),l1=dc||p.size,l2=dc?p.size:'';
    const w=Math.max(lx.measureText(l1).width,l2?lx.measureText(l2).width:0)+8,h=(l2?2:1)*fs*1.2+4,x0=s[0]-w/2,y0=s[1]-h/2;
    if(!hl&&boxes.some(b=>x0<b[2]&&x0+w>b[0]&&y0<b[3]&&y0+h>b[1]))continue;boxes.push([x0,y0,x0+w,y0+h]);
    lx.fillStyle=hl?'rgba(60,40,0,.9)':'rgba(0,0,0,.6)';lx.fillRect(x0,y0,w,h);
@@ -452,7 +454,7 @@ function showInfo(light){soloBtn();if(sel<0){info.style.display='none';return}co
  document.getElementById('dimrow').style.display=SEL.size===1?'flex':'none';
  for(const [k,id] of [[0,'dx'],[1,'dy'],[2,'dz']]){const el=document.getElementById(id);if(document.activeElement!==el)el.value=dm[k]}
  const sw=document.getElementById('swapB');if(sw){sw.textContent=SEL.size===2?'⇅ 兩塊互換':'⇅ 與下方互換';sw.style.display=(SEL.size===1||SEL.size===2)?'':'none'}
- infoT.innerHTML=`${p.name?'':''}${SEL.size>1?`<div style="color:#ffb86b;font-size:12px">已選 ${SEL.size} 塊，一起移動</div>`:''}<div><span class="c">${dcode(sel)||'（無編號）'}</span>　${p.size||''}</div><div style="color:#9aa;font-size:12px">${p.room?(/^[A-Z]$/.test(p.room)?p.room+' 房':p.room)+'・':''}${SN[p.s]}${p.name?'（'+p.name+'）':''}・<span style="color:#7bd0ff">底 ${Math.round(mn[2])}</span>　頂 ${Math.round(mx[2])}${moved(sel)?`　<span style="color:#ffb86b">移 ${o[0]},${o[1]},${o[2]}</span>`:''}${HOW[p.how]?`　<span style="color:#f6a">${HOW[p.how]}</span>`:''}${p.lift?`　<span style="color:#ffb86b">原本重疊，已上移 ${p.lift}</span>`:''}${/-(\d+)F$/.test(p.code)?`　<span style="color:#9fd">${p.code.match(/-(\d+)F$/)[1]}樓新增・沿用</span>`:''}</div>`;
+ infoT.innerHTML=`${p.name?'':''}${SEL.size>1?`<div style="color:#ffb86b;font-size:12px">已選 ${SEL.size} 塊，一起移動</div>`:''}<div><span class="c">${dcode(sel)||'（無編號）'}</span>　${p.size||''}</div>${p.hole?`<div style="color:#ff6b6b;font-weight:700">⚠ 中間有${p.hole}</div>`:''}<div style="color:#9aa;font-size:12px">${p.room?(/^[A-Z]$/.test(p.room)?p.room+' 房':p.room)+'・':''}${SN[p.s]}${p.name?'（'+p.name+'）':''}・<span style="color:#7bd0ff">底 ${Math.round(mn[2])}</span>　頂 ${Math.round(mx[2])}${moved(sel)?`　<span style="color:#ffb86b">移 ${o[0]},${o[1]},${o[2]}</span>`:''}${HOW[p.how]?`　<span style="color:#f6a">${HOW[p.how]}</span>`:''}${p.lift?`　<span style="color:#ffb86b">原本重疊，已上移 ${p.lift}</span>`:''}${/-(\d+)F$/.test(p.code)?`　<span style="color:#9fd">${p.code.match(/-(\d+)F$/)[1]}樓新增・沿用</span>`:''}</div>`;
  ed.style.display=mode==='edit'&&!lock[p.s]?'flex':'none';
  document.getElementById('unk').style.display=unk?'flex':'none';
  if(unk){const ne=document.getElementById('nm');if(document.activeElement!==ne)ne.value=names[sel]||''}

@@ -94,13 +94,13 @@ function gate(){return new Promise(ok=>{let pass=false;try{pass=localStorage.get
  const go=()=>{if(i.value.trim()==='520'){try{localStorage.setItem('khi_ok','1')}catch(e){}g.style.display='none';ok()}else{document.getElementById('pwm').textContent='密碼不對';i.value='';i.focus()}};
  document.getElementById('pwb').onclick=go;i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>i.focus(),100)})}
 (async()=>{
-const CLOG=[["v41", "12/04", "主畫面加免責聲明、改版資訊"],["v40", "12/04", "彰化德美：對照 DWG 修正沒編號陰角歸牆或樑"], ["v39", "12/04", "沒編號的陰角(EC/ECD/GECD)不再誤放頂板，改歸牆板/樑板/K板"], ["v38", "12/04", "傳料孔改為在原板上標註「此處有傳料孔」，不挖空"], ["v37", "12/04", "標示 P-BOX 傳料孔，可搜尋「傳料孔」"], ["v36", "12/03", "分區改成「🗺 區域」小按鈕＋勾選小卡"], ["v35", "12/03", "可勾選顯示各區域；畫面顯示版本號"], ["v34", "12/03", "彰化德美斜向那一區的料改用真實形狀"], ["v33", "12/02", "點選物料可「360° 檢視」單獨旋轉查看"], ["v32", "11/23", "「彰化和美」更名「彰化德美」"], ["v31", "11/21", "密碼畫面標題改為速速看"], ["v30", "11/20", "主畫面 App 名稱改為「速速看」"], ["v29", "11/20", "拿掉編輯功能，只留預覽；按鈕列預設展開"], ["v28", "11/20", "兩張圖命名：大里光正、彰化和美"], ["v27", "11/20", "新增第二張圖（3F），開 App 先選圖、可換圖"], ["v26", "11/17", "黑邊描邊可開關"], ["v25", "11/17", "全面形狀檢查：WL 雙管、牆板ㄈ型邊等改真實形狀"], ["v24", "11/16", "移除物件上的立體字；異形料補黑邊"], ["v23", "11/16", "斜放的料照實際傾斜；螺桿/拉片改灰色"], ["v22", "11/16", "圍欄獨立圖層；EA、背楞等改真實形狀；加固件橘色、K板改色"], ["v21", "11/16", "新增加固件圖層、視角方塊；開 App 直接顯示全層"], ["v20", "11/16", "改用公司 BIM 3D 模型重建全層"], ["v10", "11/15", "編輯模式：移動、多選、改尺寸、收納箱、存檔、半透明參照圖"], ["v5", "11/15", "全部房間建好；手機 PWA、密碼、加到主畫面"], ["v1", "11/14", "由 13F DWG 施工圖建出 U 房立體圖，可搜尋編號"]];
+const CLOG=[["v43", "12/04", "按鈕順序改為牆板、樑板、頂板、K板、吊模、圍欄；彰化德美照 DWG 分出圍欄圖層"],["v42", "12/04", "點左下角編號可複製"],["v41", "12/04", "主畫面加免責聲明、改版資訊"],["v40", "12/04", "彰化德美：對照 DWG 修正沒編號陰角歸牆或樑"], ["v39", "12/04", "沒編號的陰角(EC/ECD/GECD)不再誤放頂板，改歸牆板/樑板/K板"], ["v38", "12/04", "傳料孔改為在原板上標註「此處有傳料孔」，不挖空"], ["v37", "12/04", "標示 P-BOX 傳料孔，可搜尋「傳料孔」"], ["v36", "12/03", "分區改成「🗺 區域」小按鈕＋勾選小卡"], ["v35", "12/03", "可勾選顯示各區域；畫面顯示版本號"], ["v34", "12/03", "彰化德美斜向那一區的料改用真實形狀"], ["v33", "12/02", "點選物料可「360° 檢視」單獨旋轉查看"], ["v32", "11/23", "「彰化和美」更名「彰化德美」"], ["v31", "11/21", "密碼畫面標題改為速速看"], ["v30", "11/20", "主畫面 App 名稱改為「速速看」"], ["v29", "11/20", "拿掉編輯功能，只留預覽；按鈕列預設展開"], ["v28", "11/20", "兩張圖命名：大里光正、彰化和美"], ["v27", "11/20", "新增第二張圖（3F），開 App 先選圖、可換圖"], ["v26", "11/17", "黑邊描邊可開關"], ["v25", "11/17", "全面形狀檢查：WL 雙管、牆板ㄈ型邊等改真實形狀"], ["v24", "11/16", "移除物件上的立體字；異形料補黑邊"], ["v23", "11/16", "斜放的料照實際傾斜；螺桿/拉片改灰色"], ["v22", "11/16", "圍欄獨立圖層；EA、背楞等改真實形狀；加固件橘色、K板改色"], ["v21", "11/16", "新增加固件圖層、視角方塊；開 App 直接顯示全層"], ["v20", "11/16", "改用公司 BIM 3D 模型重建全層"], ["v10", "11/15", "編輯模式：移動、多選、改尺寸、收納箱、存檔、半透明參照圖"], ["v5", "11/15", "全部房間建好；手機 PWA、密碼、加到主畫面"], ["v1", "11/14", "由 13F DWG 施工圖建出 U 房立體圖，可搜尋編號"]];
 function showClog(){let c=document.getElementById('clog');if(c){c.remove();return}
  c=document.createElement('div');c.id='clog';c.style.cssText='position:fixed;inset:8% 6%;z-index:40;background:rgba(22,26,32,.98);border:1px solid #6b93cf;border-radius:14px;padding:12px;overflow:auto;font-size:13px;line-height:1.5;color:#dde';
  c.innerHTML='<div style="display:flex;align-items:center;margin-bottom:8px"><b style="flex:1;font-size:16px">📝 改版資訊</b><div class="t" id="clx">✕</div></div>'+CLOG.map(r=>`<div style="padding:5px 0;border-bottom:1px solid #2c333d"><span style="color:#ffd84d;font-weight:700">${r[0]}</span> <span style="color:#8b93a0">2026/${r[1]}</span><br>${r[2]}</div>`).join('')+'<div style="color:#778;font-size:11px;margin-top:8px">v1～v24 之間的小版本合併列出</div>';
  document.body.appendChild(c);c.querySelector('#clx').onclick=()=>c.remove()}
 document.getElementById('clogB').onclick=showClog;
- window.APPV='v41';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
+ window.APPV='v43';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
  await gate();
  const load=document.getElementById('loading');load.style.display='flex';
  const PROJ=[{id:'rooms',t:'大里光正',d:'TW0341 C棟・13F'},{id:'b20400',t:'彰化德美',d:'TW0343・3F'}];
@@ -124,8 +124,8 @@ document.getElementById('clogB').onclick=showClog;
 })();
 function start(D){
 const ROOM=D.room, LSKEY=LSPRE+ROOM;
-const SHEET={wall:['牆板','#8fb3d9'],k:['K板','#3fc9c0'],beam:['梁板','#7bd389'],deck:['頂板','#e8d36a'],dm:['吊模','#c58cff'],fence:['圍欄','#e07a5f'],st:['樓梯','#ff7aa8'],acc:['加固件','#ff9a3c']};
-const SN={wall:'牆板',k:'K板',beam:'梁板',deck:'頂板',dm:'吊模',fence:'圍欄',st:'樓梯',acc:'加固件'};
+const SHEET={wall:['牆板','#8fb3d9'],beam:['樑板','#7bd389'],deck:['頂板','#e8d36a'],k:['K板','#3fc9c0'],dm:['吊模','#c58cff'],fence:['圍欄','#e07a5f'],st:['樓梯','#ff7aa8'],acc:['加固件','#ff9a3c']};
+const SN={wall:'牆板',k:'K板',beam:'樑板',deck:'頂板',dm:'吊模',fence:'圍欄',st:'樓梯',acc:'加固件'};
 const HOW={bim:'',direct:'',leader:'',near:'標籤在板外配對',stack:'疊放第二塊',ext:'延伸板',guess:'編號推測',orphan:'只有標籤沒畫板',none:'圖上無編號'};
 const STRUCT_COL='#7a7f88';
 const show={wall:1,k:1,beam:1,deck:1,dm:1,fence:1,st:1,acc:0,struct:0,labels:1,edges:1};try{if(localStorage.getItem('khi_edges')==='0')show.edges=0}catch(e){}
@@ -457,12 +457,15 @@ function select(i,focus,add){if(solo>=0)soloOff();if(i>=0&&mode==='edit'&&lock[P
  if(add&&mode==='edit'){if(i<0)return;if(SEL.has(i)){SEL.delete(i);sel=SEL.size?[...SEL][SEL.size-1]:-1}else{SEL.add(i);sel=i}}
  else{SEL.clear();if(i>=0)SEL.add(i);sel=i}
  if(sel>=0&&focus)focusTo(ctr(sel));showInfo();recolor()}
+function copyCode(){const c=sel>=0?dcode(sel):'';if(!c)return;try{navigator.clipboard.writeText(c).catch(()=>fb(c))}catch(e){fb(c)}
+ function fb(t){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{document.execCommand('copy')}catch(e){}a.remove()}}
+info.addEventListener('click',e=>{if(e.target&&e.target.id==='infoCode')copyCode()});
 function showInfo(light){soloBtn();if(sel<0){info.style.display='none';return}const p=PN[sel],o=off[sel],mn=bmin(sel),mx=bmax(sel);
  const unk=UNK.has(p.how)&&SEL.size===1,dm=dims(sel);
  document.getElementById('dimrow').style.display=SEL.size===1?'flex':'none';
  for(const [k,id] of [[0,'dx'],[1,'dy'],[2,'dz']]){const el=document.getElementById(id);if(document.activeElement!==el)el.value=dm[k]}
  const sw=document.getElementById('swapB');if(sw){sw.textContent=SEL.size===2?'⇅ 兩塊互換':'⇅ 與下方互換';sw.style.display=(SEL.size===1||SEL.size===2)?'':'none'}
- infoT.innerHTML=`${p.name?'':''}${SEL.size>1?`<div style="color:#ffb86b;font-size:12px">已選 ${SEL.size} 塊，一起移動</div>`:''}<div><span class="c">${dcode(sel)||'（無編號）'}</span>　${p.size||''}</div>${p.hole?`<div style="color:#ff6b6b;font-weight:700">⚠ ${p.hole}</div>`:''}<div style="color:#9aa;font-size:12px">${p.room?(/^[A-Z]$/.test(p.room)?p.room+' 房':p.room)+'・':''}${SN[p.s]}${p.name?'（'+p.name+'）':''}・<span style="color:#7bd0ff">底 ${Math.round(mn[2])}</span>　頂 ${Math.round(mx[2])}${moved(sel)?`　<span style="color:#ffb86b">移 ${o[0]},${o[1]},${o[2]}</span>`:''}${HOW[p.how]?`　<span style="color:#f6a">${HOW[p.how]}</span>`:''}${p.lift?`　<span style="color:#ffb86b">原本重疊，已上移 ${p.lift}</span>`:''}${/-(\d+)F$/.test(p.code)?`　<span style="color:#9fd">${p.code.match(/-(\d+)F$/)[1]}樓新增・沿用</span>`:''}</div>`;
+ infoT.innerHTML=`${p.name?'':''}${SEL.size>1?`<div style="color:#ffb86b;font-size:12px">已選 ${SEL.size} 塊，一起移動</div>`:''}<div><span class="c" id="infoCode" style="cursor:pointer">${dcode(sel)||'（無編號）'}</span>　${p.size||''}</div>${p.hole?`<div style="color:#ff6b6b;font-weight:700">⚠ ${p.hole}</div>`:''}<div style="color:#9aa;font-size:12px">${p.room?(/^[A-Z]$/.test(p.room)?p.room+' 房':p.room)+'・':''}${SN[p.s]}${p.name?'（'+p.name+'）':''}・<span style="color:#7bd0ff">底 ${Math.round(mn[2])}</span>　頂 ${Math.round(mx[2])}${moved(sel)?`　<span style="color:#ffb86b">移 ${o[0]},${o[1]},${o[2]}</span>`:''}${HOW[p.how]?`　<span style="color:#f6a">${HOW[p.how]}</span>`:''}${p.lift?`　<span style="color:#ffb86b">原本重疊，已上移 ${p.lift}</span>`:''}${/-(\d+)F$/.test(p.code)?`　<span style="color:#9fd">${p.code.match(/-(\d+)F$/)[1]}樓新增・沿用</span>`:''}</div>`;
  ed.style.display=mode==='edit'&&!lock[p.s]?'flex':'none';
  document.getElementById('unk').style.display=unk?'flex':'none';
  if(unk){const ne=document.getElementById('nm');if(document.activeElement!==ne)ne.value=names[sel]||''}
@@ -520,7 +523,7 @@ function zoneCard(){let c=document.getElementById('zcard');if(c){c.remove();retu
 // ---------- bars ----------
 const bar=document.getElementById('bar'),ebar=document.getElementById('ebar');
 function refreshBar(){bar.innerHTML='';setTimeout(()=>{if(typeof applyFold==='function')applyFold()},0);
- for(const k of ['wall','k','beam','deck','dm','fence','st','acc']){if(!PN.some(p=>p.s===k))continue;const g=document.createElement('div');g.className='lay';
+ for(const k of ['wall','beam','deck','k','dm','fence','st','acc']){if(!PN.some(p=>p.s===k))continue;const g=document.createElement('div');g.className='lay';
   const b=document.createElement('div');b.className='t'+(show[k]?'':' off');b.innerHTML=`<span class="sw" style="background:${SHEET[k][1]}"></span>${SHEET[k][0]}`;
   b.onclick=()=>{show[k]=!show[k];if(!show[k]&&sel>=0&&PN[sel].s===k)select(-1);refreshBar();seamsLater();req()};g.appendChild(b);
   if(mode==='edit'){const l=document.createElement('div');l.className='t lk'+(lock[k]?' warn':'');l.textContent=lock[k]?'🔒':'🔓';l.title='上鎖';

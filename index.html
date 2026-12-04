@@ -94,13 +94,13 @@ function gate(){return new Promise(ok=>{let pass=false;try{pass=localStorage.get
  const go=()=>{if(i.value.trim()==='520'){try{localStorage.setItem('khi_ok','1')}catch(e){}g.style.display='none';ok()}else{document.getElementById('pwm').textContent='密碼不對';i.value='';i.focus()}};
  document.getElementById('pwb').onclick=go;i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>i.focus(),100)})}
 (async()=>{
-const CLOG=[["v43", "12/04", "按鈕順序改為牆板、樑板、頂板、K板、吊模、圍欄；彰化德美照 DWG 分出圍欄圖層"],["v42", "12/04", "點左下角編號可複製"],["v41", "12/04", "主畫面加免責聲明、改版資訊"],["v40", "12/04", "彰化德美：對照 DWG 修正沒編號陰角歸牆或樑"], ["v39", "12/04", "沒編號的陰角(EC/ECD/GECD)不再誤放頂板，改歸牆板/樑板/K板"], ["v38", "12/04", "傳料孔改為在原板上標註「此處有傳料孔」，不挖空"], ["v37", "12/04", "標示 P-BOX 傳料孔，可搜尋「傳料孔」"], ["v36", "12/03", "分區改成「🗺 區域」小按鈕＋勾選小卡"], ["v35", "12/03", "可勾選顯示各區域；畫面顯示版本號"], ["v34", "12/03", "彰化德美斜向那一區的料改用真實形狀"], ["v33", "12/02", "點選物料可「360° 檢視」單獨旋轉查看"], ["v32", "11/23", "「彰化和美」更名「彰化德美」"], ["v31", "11/21", "密碼畫面標題改為速速看"], ["v30", "11/20", "主畫面 App 名稱改為「速速看」"], ["v29", "11/20", "拿掉編輯功能，只留預覽；按鈕列預設展開"], ["v28", "11/20", "兩張圖命名：大里光正、彰化和美"], ["v27", "11/20", "新增第二張圖（3F），開 App 先選圖、可換圖"], ["v26", "11/17", "黑邊描邊可開關"], ["v25", "11/17", "全面形狀檢查：WL 雙管、牆板ㄈ型邊等改真實形狀"], ["v24", "11/16", "移除物件上的立體字；異形料補黑邊"], ["v23", "11/16", "斜放的料照實際傾斜；螺桿/拉片改灰色"], ["v22", "11/16", "圍欄獨立圖層；EA、背楞等改真實形狀；加固件橘色、K板改色"], ["v21", "11/16", "新增加固件圖層、視角方塊；開 App 直接顯示全層"], ["v20", "11/16", "改用公司 BIM 3D 模型重建全層"], ["v10", "11/15", "編輯模式：移動、多選、改尺寸、收納箱、存檔、半透明參照圖"], ["v5", "11/15", "全部房間建好；手機 PWA、密碼、加到主畫面"], ["v1", "11/14", "由 13F DWG 施工圖建出 U 房立體圖，可搜尋編號"]];
+const CLOG=[["v44", "12/05", "大里光正：12F 的 K板 照 DWG 放回 13F 牆板下方（可低於 0），不再跟牆板重疊"],["v43", "12/04", "按鈕順序改為牆板、樑板、頂板、K板、吊模、圍欄；彰化德美照 DWG 分出圍欄圖層"],["v42", "12/04", "點左下角編號可複製"],["v41", "12/04", "主畫面加免責聲明、改版資訊"],["v40", "12/04", "彰化德美：對照 DWG 修正沒編號陰角歸牆或樑"], ["v39", "12/04", "沒編號的陰角(EC/ECD/GECD)不再誤放頂板，改歸牆板/樑板/K板"], ["v38", "12/04", "傳料孔改為在原板上標註「此處有傳料孔」，不挖空"], ["v37", "12/04", "標示 P-BOX 傳料孔，可搜尋「傳料孔」"], ["v36", "12/03", "分區改成「🗺 區域」小按鈕＋勾選小卡"], ["v35", "12/03", "可勾選顯示各區域；畫面顯示版本號"], ["v34", "12/03", "彰化德美斜向那一區的料改用真實形狀"], ["v33", "12/02", "點選物料可「360° 檢視」單獨旋轉查看"], ["v32", "11/23", "「彰化和美」更名「彰化德美」"], ["v31", "11/21", "密碼畫面標題改為速速看"], ["v30", "11/20", "主畫面 App 名稱改為「速速看」"], ["v29", "11/20", "拿掉編輯功能，只留預覽；按鈕列預設展開"], ["v28", "11/20", "兩張圖命名：大里光正、彰化和美"], ["v27", "11/20", "新增第二張圖（3F），開 App 先選圖、可換圖"], ["v26", "11/17", "黑邊描邊可開關"], ["v25", "11/17", "全面形狀檢查：WL 雙管、牆板ㄈ型邊等改真實形狀"], ["v24", "11/16", "移除物件上的立體字；異形料補黑邊"], ["v23", "11/16", "斜放的料照實際傾斜；螺桿/拉片改灰色"], ["v22", "11/16", "圍欄獨立圖層；EA、背楞等改真實形狀；加固件橘色、K板改色"], ["v21", "11/16", "新增加固件圖層、視角方塊；開 App 直接顯示全層"], ["v20", "11/16", "改用公司 BIM 3D 模型重建全層"], ["v10", "11/15", "編輯模式：移動、多選、改尺寸、收納箱、存檔、半透明參照圖"], ["v5", "11/15", "全部房間建好；手機 PWA、密碼、加到主畫面"], ["v1", "11/14", "由 13F DWG 施工圖建出 U 房立體圖，可搜尋編號"]];
 function showClog(){let c=document.getElementById('clog');if(c){c.remove();return}
  c=document.createElement('div');c.id='clog';c.style.cssText='position:fixed;inset:8% 6%;z-index:40;background:rgba(22,26,32,.98);border:1px solid #6b93cf;border-radius:14px;padding:12px;overflow:auto;font-size:13px;line-height:1.5;color:#dde';
  c.innerHTML='<div style="display:flex;align-items:center;margin-bottom:8px"><b style="flex:1;font-size:16px">📝 改版資訊</b><div class="t" id="clx">✕</div></div>'+CLOG.map(r=>`<div style="padding:5px 0;border-bottom:1px solid #2c333d"><span style="color:#ffd84d;font-weight:700">${r[0]}</span> <span style="color:#8b93a0">2026/${r[1]}</span><br>${r[2]}</div>`).join('')+'<div style="color:#778;font-size:11px;margin-top:8px">v1～v24 之間的小版本合併列出</div>';
  document.body.appendChild(c);c.querySelector('#clx').onclick=()=>c.remove()}
 document.getElementById('clogB').onclick=showClog;
- window.APPV='v43';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
+ window.APPV='v44';document.querySelectorAll('.appv').forEach(e=>e.textContent='版本 '+APPV);
  await gate();
  const load=document.getElementById('loading');load.style.display='flex';
  const PROJ=[{id:'rooms',t:'大里光正',d:'TW0341 C棟・13F'},{id:'b20400',t:'彰化德美',d:'TW0343・3F'}];
@@ -154,8 +154,8 @@ const PN=D.panels;
 const off=PN.map(()=>[0,0,0]),scl=PN.map(()=>[1,1,1]),names=PN.map(()=>null);
 const UNK=new Set(['none','guess','orphan']);
 const dcode=i=>names[i]||PN[i].code;
-function normB(p){if(!p.b){const xs=p.p.map(q=>q[0]),ys=p.p.map(q=>q[1]);let z0=p.z[0],z1=p.z[1];if(z0<0){z1-=z0;z0=0}const rr=p.r||[[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]];p.b=rr.map(r=>[r[0],r[1],z0,r[2],r[3],z1]);p.poly=p.p;p.pz=[z0,z1]}
- else{const lo=Math.min(...p.b.map(b=>b[2]));if(lo<0)p.b=p.b.map(b=>[b[0],b[1],b[2]-lo,b[3],b[4],b[5]-lo])}
+function normB(p){if(!p.b){const xs=p.p.map(q=>q[0]),ys=p.p.map(q=>q[1]);let z0=p.z[0],z1=p.z[1];const rr=p.r||[[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]];p.b=rr.map(r=>[r[0],r[1],z0,r[2],r[3],z1]);p.poly=p.p;p.pz=[z0,z1]}
+ else{}
  p.b0=[0,1,2].map(k=>Math.min(...p.b.map(b=>b[k])));p.b1=[0,1,2].map(k=>Math.max(...p.b.map(b=>b[k+3])))}
 PN.forEach((p,i)=>{p.code=p.code||'';normB(p);p.id=i;
  p.key=(p.code.replace('？','')+' '+p.size+(p.hole?' '+p.hole+' 傳料孔':'')).toUpperCase().replace(/\s+/g,' ')});
@@ -209,7 +209,7 @@ function mk(a,dyn){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl
 const B={pos:mk(POS,1),nor:mk(nor),col:gl.createBuffer(),pe:mk(EP,1),spos:mk(spos),snor:mk(snor)};
 const idc=new Float32Array(NV*3);for(let v=0;v<NV;v++){const k=pid[v]+1;idc[v*3]=(k&255)/255;idc[v*3+1]=((k>>8)&255)/255;idc[v*3+2]=((k>>16)&255)/255}
 B.idc=mk(idc);
-const FL=[[0,0],[D.w,0],[D.w,D.h],[0,D.h]];const fpos=[],fnor=[];prism(FL,-120,0,(x,y,z,a,b,c)=>{fpos.push(x,y,z);fnor.push(a,b,c)});B.fpos=mk(fpos);B.fnor=mk(fnor);
+const FL=[[0,0],[D.w,0],[D.w,D.h],[0,D.h]];const fpos=[],fnor=[];const FZ=Math.min(0,...PN.map(p=>Math.min(...p.b.map(b=>b[2]))))-1;prism(FL,FZ-120,FZ,(x,y,z,a,b,c)=>{fpos.push(x,y,z);fnor.push(a,b,c)});B.fpos=mk(fpos);B.fnor=mk(fnor);
 function applyOff(i){const [st,n]=pR[i],o=off[i],s=scl[i],b=PN[i].b0;for(let v=st;v<st+n;v++)for(let k=0;k<3;k++)POS[v*3+k]=b[k]+(B0[v*3+k]-b[k])*s[k]+o[k];
  gl.bindBuffer(gl.ARRAY_BUFFER,B.pos);gl.bufferSubData(gl.ARRAY_BUFFER,st*12,POS.subarray(st*3,(st+n)*3));
  const [es,en]=eR[i];for(let v=es;v<es+en;v++)for(let k=0;k<3;k++)EP[v*3+k]=b[k]+(E0[v*3+k]-b[k])*s[k]+o[k];
